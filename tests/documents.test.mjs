@@ -11,6 +11,7 @@ import JSZip from 'jszip';
 import ExcelJS from 'exceljs';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { extractDocument } from '../lib/document-extract.mjs';
 import '../lib/article.mjs'; // Worker also loads JSDOM alongside the PDF renderer.
 const {createCanvas}=createRequire(import.meta.resolve('pdfjs-dist/legacy/build/pdf.mjs'))('@napi-rs/canvas');
@@ -74,7 +75,6 @@ test('PDF scan được dựng ảnh và OCR từng trang',async()=>{
 const langs=spawnSync(process.env.TESSERACT_PATH || 'tesseract',['--list-langs'],{encoding:'utf8',windowsHide:true});
 const hasOcr=langs.status===0 && /(^|\s)vie(\s|$)/.test(langs.stdout) && /(^|\s)eng(\s|$)/.test(langs.stdout);
 test('OCR thật dùng Tesseract vie+eng', {skip:!hasOcr},async()=>{
- const canvas=createCanvas(1400,300),ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,1400,300);ctx.fillStyle='black';ctx.font='bold 92px sans-serif';ctx.fillText('CA PHE THI TRUONG',30,160);
- const path=join(dir,'ocr.png');await (await import('node:fs/promises')).writeFile(path,canvas.toBuffer('image/png'));
+ const path=fileURLToPath(new URL('./fixtures/ocr-sample.png',import.meta.url));
  const result=await extractDocument({file_type:'png'},path);assert.match(result.segments[0].text.toUpperCase(),/CA\s+PHE/);
 });
