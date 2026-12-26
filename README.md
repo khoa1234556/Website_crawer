@@ -37,13 +37,15 @@ ollama pull qwen3:0.6b
 ollama list
 ```
 
-Model chat `qwen3:4b` là tùy chọn và có thể chậm hơn trên CPU:
+Để trải nghiệm câu trả lời có thể tự nhiên và đầy đủ hơn, bạn có thể tải thêm model chat `qwen3:4b-instruct`. Model này lớn hơn `qwen3:0.6b`, cần nhiều tài nguyên hơn và có thể trả lời chậm hơn, đặc biệt khi chạy bằng CPU:
 
 ```powershell
-ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct
 ```
 
-Một số bản `qwen3:4b` là model **Thinking**, có thể dành thời gian sinh phần phân tích trước câu trả lời. Với model này, nếu ứng dụng nhận diện được phần tự phân tích trong nội dung trả về, yêu cầu sẽ dừng sớm. Sau khi tìm được nguồn, nếu chưa có câu trả lời hợp lệ trong 90 giây, ứng dụng cũng dừng và thông báo; bạn có thể tự chọn model khác trong **Tùy chọn**. Ứng dụng không tự đổi model.
+Sau khi tải, trong ứng dụng chọn **Cài đặt → AI → Làm mới model**, rồi chọn `qwen3:4b-instruct` làm model chat mặc định. Bạn cũng có thể chọn model cho từng cuộc trò chuyện trong **Chat với AI → Tùy chọn**. Model `qwen3-embedding:0.6b` vẫn cần thiết để lập chỉ mục và tìm kiếm; việc đổi model chat không thay đổi model embedding.
+
+Với `qwen3:4b-instruct`, nếu sau khi tìm được nguồn mà model chưa tạo câu trả lời hợp lệ trong 90 giây, ứng dụng dừng và thông báo để bạn tự chọn model khác. Ứng dụng không tự đổi model.
 
 ### 2. Cấu hình và chạy
 
