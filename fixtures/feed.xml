@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Bản tin thị trường mẫu</title>
+    <link>https://example.com/thi-truong</link>
+    <description>Dữ liệu fixture phục vụ học tập.</description>
+    <item><guid>fixture-1</guid><title>Giá cà phê tăng</title><link>https://example.com/thi-truong/1?utm_source=fixture</link><pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate><content:encoded><![CDATA[<p>Giá cà phê trong nước tăng do nguồn cung giảm.</p><p>Nông dân theo dõi thị trường.</p>]]></content:encoded></item>
+    <item><guid>fixture-2</guid><title>Thị trường lúa gạo</title><link>https://example.com/thi-truong/2</link><pubDate>Fri, 02 Jan 2026 00:00:00 GMT</pubDate><description><![CDATA[<p>Xuất khẩu gạo tăng trong tháng này. Doanh nghiệp chú ý nhu cầu quốc tế.</p>]]></description></item>
+  </channel>
+</rss>
