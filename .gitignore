@@ -3,3 +3,19 @@ node_modules/
 data/
 .env.local
 *.tsbuildinfo
+
+# Local AI assistant instructions, skills, and configuration
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.agents/
+.codex/
+.claude/
+.cursor/
+.windsurf/
+.cursorrules
+.windsurfrules
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.github/skills/
